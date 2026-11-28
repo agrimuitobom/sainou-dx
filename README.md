@@ -167,6 +167,7 @@ STL を印刷向きで書き出している場合は、その向きを戻す操�
 ```
 
 `node scripts/check-data.mjs` で、ファイルが見つからないなどの間違いをチェックできます。
+正面が裏を向いて表示されるモデルは、`view: 180` を書くと最初から正面が見えます。
 3D 表示には three.js を `assets/vendor/three/` に同梱しているので、外部の CDN が使えない環境でも動きます。
 
 ---
@@ -206,6 +207,7 @@ node scripts/check-data.mjs   # データの書きかたチェック
 ```
 index.html                 トップページ（取り組み・道具・3D モデル・リンク集・歩み）
 qr.html                    展示用 QR ポスター（印刷対応）
+qr-labels.html             QR 圃場杭に貼る QR・圃場名シールの実寸印刷
 data/site.js               サイト名・公開 URL・展示情報      ← 編集する
 data/links.js              リンク集とカテゴリ                ← 編集する
 data/achievements.js       実績の年表                        ← 編集する
