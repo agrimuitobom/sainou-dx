@@ -539,8 +539,9 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
 .modal-download a { font-weight: 700; display: inline-flex; align-items: center; gap: .3rem; }
 
 /* --- スクロールで表示 --------------------------------------------- */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-.reveal.is-in { opacity: 1; transform: none; }
+/* JavaScript が動いたときだけ（html に .js が付いたときだけ）隠してから浮かび上がらせる */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.js .reveal.is-in { opacity: 1; transform: none; }
 .steps .reveal:nth-child(2), .flow .reveal:nth-child(2), .stats .reveal:nth-child(2) { transition-delay: .1s; }
 .steps .reveal:nth-child(3), .flow .reveal:nth-child(3), .stats .reveal:nth-child(3) { transition-delay: .2s; }
 .flow .reveal:nth-child(4), .stats .reveal:nth-child(4) { transition-delay: .3s; }
@@ -549,7 +550,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .hero-title span { opacity: 1; transform: none; }
   .hero-lines path, .spark-line { stroke-dashoffset: 0; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
 }
 
 :focus-visible { outline: 3px solid var(--rice); outline-offset: 2px; }

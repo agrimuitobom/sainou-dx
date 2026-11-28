@@ -1,10 +1,18 @@
 # 西農 DX アーカイブ
 
-愛媛県立西条農業高等学校の DX（デジタル・トランスフォーメーション）実践と、公開しているリポジトリ・資料をまとめたポータルサイトです。
-さんフェアなどの展示で、**1 枚の QR コードから全部の取り組みへたどり着ける**ことを目指しています。
+**紙の山から、気づく農場へ。**
+愛媛県立西条農業高等学校が GLOBAL G.A.P の記録をデジタル化してきた道具と記録を、
+**全国の農業高校と農家のみなさんへ無償で公開する**ポータルサイトです。
 
-- 公開 URL: <https://agrimuitobom.github.io/sainou-dx/>
-- 展示用 QR ポスター: <https://agrimuitobom.github.io/sainou-dx/qr.html>（ブラウザからそのまま A4 印刷できます）
+- 審査書類の管理（FileMaker）、圃場での作業記録（Web アプリ GAP Tracker）、ハウスや圃場の環境の自動記録（Raspberry Pi / Pico W）
+- センサーケースや QR 圃場杭などの 3D モデル（ブラウザで回して見られ、STL と OpenSCAD ソースをダウンロード可）
+- プログラムは MIT License、3D モデル・資料は CC BY 4.0。商用利用・改変・再配布ができます（[ライセンス](#ライセンス)）
+
+| ページ | URL |
+| --- | --- |
+| トップページ | <https://agrimuitobom.github.io/sainou-dx/> |
+| 展示用 QR ポスター（A4 印刷） | <https://agrimuitobom.github.io/sainou-dx/qr.html> |
+| 圃場ラベル印刷（QR 圃場杭用シール） | <https://agrimuitobom.github.io/sainou-dx/qr-labels.html> |
 
 **リンクを足したいとき** → [Issue を立てる](https://github.com/agrimuitobom/sainou-dx/issues/new/choose)だけで自動的にサイトへ反映されます（下の「1.」参照）。
 更新のしかたはこの README にまとめてあり、サイト側には出していません。
