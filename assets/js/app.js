@@ -8,13 +8,13 @@
   var ACHIEVEMENTS = window.ACHIEVEMENTS || [];
 
   var KIND = {
-    github: { icon: "⌘", label: "リポジトリ" },
-    site: { icon: "🌐", label: "サイト" },
-    slide: { icon: "🖼", label: "スライド" },
-    doc: { icon: "📄", label: "資料" },
-    video: { icon: "▶", label: "動画" },
-    form: { icon: "📝", label: "フォーム" },
-    app: { icon: "📱", label: "アプリ" },
+    github: { icon: "code", label: "リポジトリ" },
+    site: { icon: "globe", label: "サイト" },
+    slide: { icon: "slides", label: "スライド" },
+    doc: { icon: "doc", label: "資料" },
+    video: { icon: "video", label: "動画" },
+    form: { icon: "form", label: "フォーム" },
+    app: { icon: "phone", label: "アプリ" },
   };
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -24,6 +24,29 @@
     if (text !== undefined) node.textContent = text;
     return node;
   };
+  /* index.html 先頭の <symbol id="i-名前"> を使うアイコン。無い名前は文字のまま出す */
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var icon = function (name) {
+    if (name && document.getElementById("i-" + name)) {
+      var svg = document.createElementNS(SVGNS, "svg");
+      svg.setAttribute("class", "ic");
+      svg.setAttribute("aria-hidden", "true");
+      var use = document.createElementNS(SVGNS, "use");
+      use.setAttribute("href", "#i-" + name);
+      svg.appendChild(use);
+      return svg;
+    }
+    return document.createTextNode(name ? name + " " : "");
+  };
+  // アイコン＋文字の要素をつくる
+  var withIcon = function (tag, className, name, text, after) {
+    var node = el(tag, className);
+    if (!after) node.appendChild(icon(name));
+    node.appendChild(document.createTextNode(text));
+    if (after) node.appendChild(icon(name));
+    return node;
+  };
+  window.SITE_ICON = icon;
   var pageUrl = function () {
     return SITE.url || location.href.replace(/index\.html?$/, "");
   };
@@ -94,13 +117,13 @@
   function renderChips() {
     var box = $("#chips");
     if (!box) return;
-    var all = [{ id: "all", name: "すべて", icon: "✦" }].concat(CATEGORIES);
+    var all = [{ id: "all", name: "すべて", icon: "all" }].concat(CATEGORIES);
     all.forEach(function (cat) {
       var count = cat.id === "all"
         ? LINKS.length
         : LINKS.filter(function (l) { return (l.category || "other") === cat.id; }).length;
       if (cat.id !== "all" && count === 0) return;
-      var chip = el("button", "chip", (cat.icon ? cat.icon + " " : "") + cat.name + "（" + count + "）");
+      var chip = withIcon("button", "chip", cat.icon, cat.name + "（" + count + "）");
       chip.type = "button";
       chip.setAttribute("aria-pressed", String(state.category === cat.id));
       chip.addEventListener("click", function () {
@@ -145,8 +168,8 @@
       if (link.sample) card.appendChild(el("span", "badge-sample", "サンプル"));
 
       var top = el("div", "card-top");
-      top.appendChild(el("span", "kind", kind.icon + " " + kind.label));
-      if (link.featured) top.appendChild(el("span", "kind", "★ 注目"));
+      top.appendChild(withIcon("span", "kind", kind.icon, kind.label));
+      if (link.featured) top.appendChild(el("span", "kind kind-featured", "注目"));
       top.appendChild(el("span", "year", link.year || ""));
       card.appendChild(top);
 
@@ -169,30 +192,30 @@
       var foot = el("div", "card-foot");
 
       if (link.downloadUrl) {
-        var dl = el("a", "mini mini-strong card-download", "⬇ " + (link.downloadLabel || "ダウンロード"));
+        var dl = withIcon("a", "mini mini-strong card-download", "download", link.downloadLabel || "ダウンロード");
         dl.href = link.downloadUrl;
         dl.setAttribute("download", "");
         foot.appendChild(dl);
       }
 
       var actions = el("div", "card-actions");
-      var open = el("a", "mini", "開く ↗");
+      var open = withIcon("a", "mini", "external", "開く", true);
       open.href = link.url;
       open.target = "_blank";
       open.rel = "noopener";
       actions.appendChild(open);
 
-      var qrBtn = el("button", "mini", "QR");
+      var qrBtn = withIcon("button", "mini", "qr", "QR");
       qrBtn.type = "button";
       qrBtn.addEventListener("click", function () { openModal(link); });
       actions.appendChild(qrBtn);
 
-      var copy = el("button", "mini", "URL コピー");
+      var copy = withIcon("button", "mini", "copy", "URL コピー");
       copy.type = "button";
       copy.addEventListener("click", function () {
         navigator.clipboard.writeText(link.url).then(function () {
-          copy.textContent = "コピーしました";
-          setTimeout(function () { copy.textContent = "URL コピー"; }, 1600);
+          copy.lastChild.textContent = "コピーしました";
+          setTimeout(function () { copy.lastChild.textContent = "URL コピー"; }, 1600);
         });
       });
       actions.appendChild(copy);
@@ -249,7 +272,10 @@
     if (link.downloadUrl) {
       dlRow.hidden = false;
       $("#qr-modal-download-link").href = link.downloadUrl;
-      $("#qr-modal-download-link").textContent = "⬇ " + (link.downloadLabel || "ダウンロード");
+      var dlLink = $("#qr-modal-download-link");
+      dlLink.textContent = "";
+      dlLink.appendChild(icon("download"));
+      dlLink.appendChild(document.createTextNode(" " + (link.downloadLabel || "ダウンロード")));
     } else {
       dlRow.hidden = true;
     }

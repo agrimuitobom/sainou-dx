@@ -20,13 +20,14 @@
  *   sample      … サンプル行の印。自分のものを書いたら消してください
  * ===================================================================== */
 
-/* カテゴリ（並び順＝タブの並び順）。増やす・減らすのも自由です。 */
+/* カテゴリ（並び順＝タブの並び順）。増やす・減らすのも自由です。
+ * icon は sprout / building / users / book / link / code / globe / doc などのアイコン名（index.html 先頭の一覧）。 */
 window.CATEGORIES = [
-  { id: "smart-agri", name: "スマート農業", icon: "🌱", description: "センサー・IoT・データ活用で栽培や飼育を支える取り組み" },
-  { id: "school-dx",  name: "校内 DX",      icon: "🏫", description: "実習記録・出席・在庫管理など、学校の仕事をデジタルに" },
-  { id: "student",    name: "生徒プロジェクト", icon: "🧑‍🌾", description: "課題研究・部活動で生徒が作ったもの" },
-  { id: "material",   name: "資料・スライド", icon: "📚", description: "発表資料、手順書、授業で使える教材" },
-  { id: "other",      name: "その他",        icon: "🔗", description: "上のどれにも当てはまらないもの" },
+  { id: "smart-agri", name: "スマート農業", icon: "sprout", description: "センサー・IoT・データ活用で栽培や飼育を支える取り組み" },
+  { id: "school-dx",  name: "校内 DX",      icon: "building", description: "実習記録・出席・在庫管理など、学校の仕事をデジタルに" },
+  { id: "student",    name: "生徒プロジェクト", icon: "users", description: "課題研究・部活動で生徒が作ったもの" },
+  { id: "material",   name: "資料・スライド", icon: "book", description: "発表資料、手順書、授業で使える教材" },
+  { id: "other",      name: "その他",        icon: "link", description: "上のどれにも当てはまらないもの" },
 ];
 
 window.LINKS = [
