@@ -1,0 +1,107 @@
+/* =====================================================================
+ * 3D モデル（トップページの「3D モデル」でプレビューできます）
+ * ---------------------------------------------------------------------
+ * ■ 追加のしかた
+ *   1. モデルのファイルを assets/models/ の中にフォルダを作って置く
+ *      対応形式: .stl / .glb / .gltf（1 ファイルにまとめたもの）/ .obj
+ *   2. 下の window.MODELS = [ ... ] に { } のかたまりを 1 つ足す
+ *
+ * ■ 書ける項目
+ *   title       … 表示名（必須）
+ *   file        … モデルが 1 ファイルのとき、その場所（file か parts のどちらかは必須）
+ *   parts       … 部品が分かれているとき。並べた順にボタンが出ます
+ *                 { name: "本体", file: "assets/models/xxx/body.stl", color: "#eeeeee",
+ *                   transform: [["translate", [0, 0, 30]], ["rotate", [30, 0, 0]], ["mirror", [0, 0, 1]]] }
+ *                 transform は OpenSCAD と同じ書き方・同じ順番（外側から内側へ）で、
+ *                 「組み立て」表示のときの部品の置き場所になります（省略すると原点のまま）
+ *                 同じ部品をいくつも並べるときは transform の代わりに instances: [transform, transform, ...]
+ *   description … 何に使うものか、1〜2 行で
+ *   specs       … [["材料", "PETG"], ["印刷", "サポート不要"]] のような [項目, 内容] の並び
+ *   tags        … ["3D プリント", "ラズパイ"] のような目印
+ *   color       … 表示色（"#4f9d69" など。省略可）
+ *   up          … モデルの上方向。STL / OBJ は "z"（OpenSCAD・スライサーと同じ）、glTF は "y" が既定
+ *   unit        … 寸法の単位（省略すると "mm"）
+ *   thumb       … 一覧に出す画像（省略可）
+ *   year        … "2026" など
+ *   downloads   … [{ label: "STL 一式（zip）", url: "assets/models/xxx/xxx.zip" }]（省略すると file を出します）
+ *   link        … 関連するリポジトリや資料の URL（省略可）
+ *   sample      … サンプルの印
+ * ===================================================================== */
+
+window.MODELS = [
+  {
+    title: "ハウス設置用 Raspberry Pi 5 ケース＋2 連カメラポッド",
+    description:
+      "ハウスの直管や支柱に結束バンドで取り付ける、定点観測用のケースです。" +
+      "Pi 5 を収める本体のふたに、通常カメラと NoIR カメラ（Camera Module 3）を並べたポッドが載り、" +
+      "同じ場所を同じ向きで撮り続けられます。2 台の画像を組み合わせて NDVI を計算するための土台です。" +
+      "ポッドはヒンジで下向きの角度を変えられます。",
+    up: "z",
+    unit: "mm",
+    year: "2026",
+    thumb: "assets/models/house-pi-case/preview.png",
+    tags: ["3D プリント", "Raspberry Pi 5", "定点カメラ", "NDVI", "OpenSCAD"],
+    specs: [
+      ["推奨材料", "PETG か ASA（白・明るい色）。PLA は夏のハウスの熱で変形するので不可"],
+      ["取り付け", "φ19〜25 のパイプ。横の直管・縦の支柱どちらにも結束バンドで固定"],
+      ["向き", "USB-C（電源）の面を下にして付ける"],
+      ["ねじ", "Pi 固定 M2.5 ／ ふた M3 皿 ／ カメラ M2 ／ ヒンジ M4"],
+    ],
+    parts: [
+      { name: "本体", file: "assets/models/house-pi-case/body.stl", color: "#f2f2ee" },
+      { name: "ふた", file: "assets/models/house-pi-case/lid.stl", color: "#dcdcd6",
+        transform: [["translate", [0, 0, 30.5]]] },
+      { name: "カメラポッド", file: "assets/models/house-pi-case/pod.stl", color: "#8fd0f5",
+        transform: [["translate", [54.5, 47, 55]], ["rotate", [30, 0, 0]], ["translate", [0, 0, 23]], ["mirror", [0, 0, 1]]] },
+      { name: "ポッド背面ぶた", file: "assets/models/house-pi-case/podback.stl", color: "#4a82b4",
+        transform: [["translate", [54.5, 47, 55]], ["rotate", [30, 0, 0]], ["translate", [0, 0, 23]], ["mirror", [0, 0, 1]],
+                    ["translate", [0, 0, 32]], ["mirror", [0, 0, 1]]] },
+    ],
+    downloads: [
+      { label: "STL 一式＋OpenSCAD（zip）", url: "assets/models/house-pi-case/house-pi-case.zip" },
+      { label: "OpenSCAD ソース", url: "assets/models/house-pi-case/house_pi_case.scad" },
+    ],
+  },
+
+  {
+    title: "圃場用 Pico W センサーケース＋日射よけシェルター",
+    description:
+      "圃場の支柱に取り付ける、温湿度センサー（DHT22 / SHT31）用のケースです。" +
+      "皿を重ねたシェルターがセンサーを直射日光と雨から守りつつ風を通し、" +
+      "Raspberry Pi Pico W を収めたボックスは支柱の下に縦向きで固定します。" +
+      "STL はすべて印刷する向きで出力してあり、サポート材なしで印刷できます。",
+    up: "z",
+    unit: "mm",
+    year: "2026",
+    thumb: "assets/models/pico-field-case/preview.png",
+    tags: ["3D プリント", "Raspberry Pi Pico W", "温湿度センサー", "圃場", "OpenSCAD"],
+    specs: [
+      ["推奨材料", "PETG（できれば白）か ASA。シェルターは必ず白（濃い色は気温が高めに出る）"],
+      ["印刷", "積層 0.2 mm・壁 3 周以上・インフィル 25% 以上。サポート不要"],
+      ["枚数", "ボックス・フタ・キャップ・土台 各 1、リング 4"],
+      ["金具", "M3 全ネジ 約 95 mm×3・M3 ナット×6／フタ M3 タッピング×4／Pico M2 タッピング×4"],
+      ["設置", "センサーは地面から 1.2〜1.5 m。ボックスは切り欠きと水抜き穴を下に"],
+    ],
+    parts: [
+      { name: "シェルター土台", file: "assets/models/pico-field-case/base.stl", color: "#dcdcd6",
+        transform: [["translate", [0, 0, -14]]] },
+      { name: "リング（×4）", file: "assets/models/pico-field-case/ring.stl", color: "#f4f4f0",
+        instances: [0, 1, 2, 3].map((i) => [["translate", [0, 0, 12 + i * 14]], ["mirror", [0, 0, 1]], ["translate", [0, 0, -2]]]) },
+      { name: "キャップ", file: "assets/models/pico-field-case/cap.stl", color: "#ffffff",
+        transform: [["translate", [0, 0, 68]], ["mirror", [0, 0, 1]], ["translate", [0, 0, -2]]] },
+      { name: "Pico ボックス", file: "assets/models/pico-field-case/box.stl", color: "#a9bfdc",
+        transform: [["translate", [90, 0, -150]], ["rotate", [0, -90, 0]], ["rotate", [0, 0, 180]]] },
+      { name: "ボックスのフタ", file: "assets/models/pico-field-case/lid.stl", color: "#5b84b1",
+        transform: [["translate", [90, 0, -150]], ["rotate", [0, -90, 0]], ["rotate", [0, 0, 180]],
+                    ["translate", [0, 0, 35]], ["mirror", [0, 0, 1]]] },
+    ],
+    downloads: [
+      { label: "STL 一式＋組立メモ（zip）", url: "assets/models/pico-field-case/pico-field-case.zip" },
+      { label: "組立メモ", url: "assets/models/pico-field-case/README_組立メモ.md" },
+      { label: "OpenSCAD ソース", url: "assets/models/pico-field-case/field_sensor_case.scad" },
+    ],
+  },
+
+  // ↓ この目印の行は消さないでください
+  /* AUTO-INSERT:MODELS */
+];

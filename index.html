@@ -3,67 +3,276 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>西農 DX アーカイブ</title>
-<meta name="description" content="西条農業高校の DX 実践と、公開しているリポジトリ・資料のリンク集。">
+<title>西農 DX アーカイブ | 紙の山から、気づく農場へ</title>
+<meta name="description" content="GLOBAL G.A.P の記録をデジタル化した西条農業高校の道具と記録を、全国の農業高校と農家へ無償で公開しています。">
+<meta name="theme-color" content="#16301f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="西農 DX アーカイブ">
-<meta property="og:description" content="西条農業高校の DX 実践と、公開しているリポジトリ・資料のリンク集。">
+<meta property="og:title" content="西農 DX アーカイブ｜紙の山から、気づく農場へ">
+<meta property="og:description" content="GLOBAL G.A.P の記録をデジタル化した道具を、全国の農業高校と農家へ無償で公開しています。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Outfit:wght@300;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/main.css">
+<script type="importmap">
+{ "imports": { "three": "./assets/vendor/three/three.module.min.js", "three/addons/": "./assets/vendor/three/addons/" } }
+</script>
 </head>
 <body>
 
-<header class="site-header">
+<header class="site-header" id="top">
   <div class="wrap">
     <a class="brand" href="./">
-      <span class="mark">農</span>
-      <span>
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M16 28V13" /><path d="M16 17c0-5 3.5-8.5 9-9 0 5.5-3.5 9-9 9Z" /><path d="M16 21c0-4.5-3-7.5-8-8 0 5 3 8 8 8Z" /></svg>
+      </span>
+      <span class="brand-text">
         <span data-site="title">西農 DX アーカイブ</span>
         <small data-site="school">愛媛県立西条農業高等学校</small>
       </span>
     </a>
-    <nav class="header-nav">
+    <nav class="header-nav" aria-label="ページ内">
+      <a href="#story">取り組み</a>
+      <a href="#tools">道具</a>
+      <a href="#models">3D モデル</a>
       <a href="#links">リンク集</a>
-      <a href="#achievements">これまでの歩み</a>
-      <a class="primary" href="qr.html">展示用 QR</a>
+      <a href="#history">歩み</a>
+      <a class="nav-cta" href="#start">無償で使う</a>
     </nav>
+    <button class="nav-toggle" type="button" aria-label="メニュー" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
 
 <main>
+
+  <!-- ヒーロー ------------------------------------------------------ -->
   <section class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <span class="eyebrow">🌾 農業高校 × デジタル</span>
-          <h1 data-site="tagline">農業高校の学びを、デジタルで残す・つなぐ・広げる</h1>
-          <p class="lead" data-site="description"></p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#links">リンク集を見る</a>
-            <a class="btn btn-ghost" href="qr.html">展示用 QR ポスター</a>
-            <a class="btn btn-ghost" data-site="school-url" href="#" target="_blank" rel="noopener">
-              🏫 <span data-site="school">愛媛県立西条農業高等学校</span> 公式サイト ↗
-            </a>
-          </div>
+    <div class="hero-bg" aria-hidden="true">
+      <span class="orb orb-a"></span><span class="orb orb-b"></span>
+      <svg class="hero-lines" viewBox="0 0 1200 600" preserveAspectRatio="none">
+        <path d="M0 420 C 200 380, 340 470, 560 400 S 900 300, 1200 340" />
+        <path d="M0 470 C 240 430, 380 520, 600 450 S 920 360, 1200 400" />
+        <path d="M0 520 C 260 480, 420 570, 640 500 S 940 420, 1200 460" />
+      </svg>
+    </div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>GLOBAL G.A.P × 記録のデジタル化</p>
+        <h1 class="hero-title"><span>紙の山から、</span><span>気づく農場へ。</span></h1>
+        <p class="lead" data-site="description"></p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#start">無償で使ってみる <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="#models">3D モデルを見る</a>
         </div>
-        <aside class="hero-qr">
-          <div class="qr-box" id="hero-qr"></div>
-          <p data-site="url"></p>
-        </aside>
+        <ul class="hero-badges">
+          <li>利用料 0 円</li>
+          <li>スマホとブラウザで記録</li>
+          <li>手順書つきで公開</li>
+        </ul>
       </div>
+      <aside class="hero-card">
+        <div class="hero-card-head">
+          <span>この場でスマホへ</span>
+          <a href="qr.html">展示用ポスター ↗</a>
+        </div>
+        <div class="qr-box" id="hero-qr"></div>
+        <p class="hero-url" data-site="url"></p>
+      </aside>
+    </div>
+    <div class="wrap">
       <div class="stats" id="stats"></div>
     </div>
   </section>
 
-  <section id="links">
+  <!-- 無償提供 ------------------------------------------------------ -->
+  <section class="free" id="free">
+    <div class="wrap free-grid">
+      <div class="free-mark reveal">
+        <span class="free-num">0</span><span class="free-unit">円</span>
+        <p>全国の農業高校・農家へ<br>無償で提供しています</p>
+      </div>
+      <div class="free-copy reveal">
+        <p class="kicker">Open &amp; Free</p>
+        <h2 class="display" id="free-heading">四年かけて越えた壁を、もう一度越えなくていいように。</h2>
+        <p id="free-body"></p>
+        <div class="audience">
+          <a class="audience-card" href="#start">
+            <span class="audience-icon">🏫</span>
+            <b>農業高校の先生へ</b>
+            <span>毎年メンバーが入れ替わっても、記録と書類が引き継げる仕組みに。</span>
+          </a>
+          <a class="audience-card" href="#start">
+            <span class="audience-icon">🧑‍🌾</span>
+            <b>農家のみなさんへ</b>
+            <span>記録の負担が理由で GAP 取得をためらっているなら、まずは記録から。</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 取り組み（3 段階） -------------------------------------------- -->
+  <section class="story" id="story">
     <div class="wrap">
-      <div class="section-head">
-        <h2>リンク集</h2>
+      <div class="section-head reveal">
+        <p class="kicker">Our Story</p>
+        <h2 class="display">記録は、書くものから<br class="sp-none">気づくものへ。</h2>
+        <p>GGAP に取り組んで記録を取りはじめると、毎年どれだけ捨てていたのかが初めて数字になりました。その記録を続けやすくするために、私たちは三つの段階で道具を作ってきました。</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <div class="step-num">01</div>
+          <span class="status status-live">運用中</span>
+          <h3>書く記録</h3>
+          <p class="step-en">Write</p>
+          <p>審査書類は FileMaker で管理点ごとに整理し、iPad 一台で呼び出せるように。日々の作業は、圃場に立ったままスマホのブラウザで記録します。</p>
+        </li>
+        <li class="step reveal">
+          <div class="step-num">02</div>
+          <span class="status status-live">稼働中</span>
+          <h3>たまる記録</h3>
+          <p class="step-en">Accumulate</p>
+          <p>ハウスに Raspberry Pi と温湿度センサーを置き、人が書かなくても気温と湿度が一定間隔でデータベースに積み上がる仕組みを動かしています。</p>
+        </li>
+        <li class="step reveal">
+          <div class="step-num">03</div>
+          <span class="status status-proto">試作中</span>
+          <h3>気づく記録</h3>
+          <p class="step-en">Notice</p>
+          <p>カメラで作物を定点撮影し、近赤外線と赤色光の差から植物の活力を示す NDVI を計算。目で見て気づく前に、数値の変化で異常をつかむことを目指しています。</p>
+        </li>
+      </ol>
+
+      <blockquote class="quote reveal">
+        <p>GGAP が直接、廃棄を減らしたわけではありません。<br>GGAP が、私たちが見ようとしてこなかった数字を、見える形にしたのです。</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 道具 ---------------------------------------------------------- -->
+  <section class="tools" id="tools">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Tools</p>
+        <h2 class="display">公開している道具</h2>
+        <p>審査資料は年に数回まとめて扱う「静的な資料」、日々の記録は圃場で毎日生まれる「動的なデータ」。求められる操作が違うので、用途で道具を分けています。</p>
+      </div>
+
+      <div class="tool-grid">
+        <article class="tool reveal">
+          <div class="tool-visual tool-visual-fm" aria-hidden="true">
+            <div class="mock-ipad"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="tool-body">
+            <p class="tool-label">審査資料の管理 ／ FileMaker</p>
+            <h3>GLOBAL G.A.P 書類管理アプリ</h3>
+            <p>管理点の番号ごとに証拠資料を紐づけ、番号を打ち込めばその場で審査員に画面を見せられます。写真の添付や、前年度の資料を複製して今年度分をつくる機能つき。</p>
+            <dl class="tool-spec">
+              <div><dt>必要なもの</dt><dd>iPad の FileMaker Go（無料）または FileMaker Pro</dd></div>
+              <div><dt>成果</dt><dd>審査準備の時間 74.8% 削減、紙 約 1,200 枚削減</dd></div>
+            </dl>
+            <div class="tool-actions">
+              <a class="btn btn-primary" href="assets/files/ggap-filemaker-template.fmp12" download>⬇ アプリをダウンロード</a>
+              <a class="btn btn-ghost" href="assets/docs/ggap-filemaker-poster.pdf" target="_blank" rel="noopener">発表ポスター（PDF）</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool reveal">
+          <div class="tool-visual tool-visual-web" aria-hidden="true">
+            <div class="mock-phone">
+              <span class="mp-bar"></span>
+              <span class="mp-row"></span><span class="mp-row"></span><span class="mp-row short"></span>
+              <span class="mp-btn"></span>
+            </div>
+          </div>
+          <div class="tool-body">
+            <p class="tool-label">日々の作業記録 ／ Web アプリ</p>
+            <h3>GAP Tracker</h3>
+            <p>播種や肥料・農薬の使用を、作業を終えた直後に圃場で記録。資材名や圃場名は選ぶだけ、必ず要る項目だけに絞りました。日付・圃場・資材名で数秒で検索できます。</p>
+            <dl class="tool-spec">
+              <div><dt>必要なもの</dt><dd>スマホとブラウザだけ（アプリのインストール不要）</dd></div>
+              <div><dt>つくり</dt><dd>HTML・CSS・JavaScript ＋ Firebase</dd></div>
+            </dl>
+            <div class="tool-actions">
+              <a class="btn btn-primary" href="https://gaptracker-a5fa0.web.app/" target="_blank" rel="noopener">アプリを開く ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool reveal">
+          <div class="tool-visual tool-visual-iot" aria-hidden="true">
+            <svg class="spark" viewBox="0 0 300 120" preserveAspectRatio="none">
+              <path class="spark-area" d="M0 90 C 30 80, 50 40, 80 50 S 130 95, 160 70 S 220 20, 250 35 S 285 60, 300 50 L 300 120 L 0 120 Z" />
+              <path class="spark-line" d="M0 90 C 30 80, 50 40, 80 50 S 130 95, 160 70 S 220 20, 250 35 S 285 60, 300 50" />
+            </svg>
+            <span class="iot-chip">温度 / 湿度</span>
+          </div>
+          <div class="tool-body">
+            <p class="tool-label">環境の自動記録 ／ Raspberry Pi</p>
+            <h3>ハウス環境モニタリング</h3>
+            <p>温湿度センサーの値を一定間隔でデータベースへ。書く記録から、たまる記録へ。記録の負担そのものをゼロに近づけます。配線やプログラムの基本は学習用サイトにまとめています。</p>
+            <dl class="tool-spec">
+              <div><dt>必要なもの</dt><dd>Raspberry Pi、温湿度センサー</dd></div>
+              <div><dt>次の段階</dt><dd>定点カメラと NDVI による生育の見える化（試作中）</dd></div>
+            </dl>
+            <div class="tool-actions">
+              <a class="btn btn-primary" href="https://agrimuitobom.github.io/rasp/" target="_blank" rel="noopener">ラズパイ学習用サイト ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D モデル ----------------------------------------------------- -->
+  <section class="models" id="models">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">3D Models</p>
+        <h2 class="display">3D モデルを、その場で回して見る</h2>
+        <p>センサーのケースや取り付け部品など、自作した 3D モデルを公開しています。ドラッグで回転、ピンチやホイールで拡大できます。気に入ったものはダウンロードして 3D プリンターで出力してください。</p>
+      </div>
+
+      <div class="viewer-layout">
+        <div class="viewer" id="viewer">
+          <canvas id="viewer-canvas" aria-label="3D モデルのプレビュー"></canvas>
+          <div class="viewer-loading" id="viewer-loading"><span class="spinner"></span><span id="viewer-loading-text">読み込んでいます…</span></div>
+          <div class="viewer-hud">
+            <div class="viewer-title">
+              <b id="viewer-name">—</b>
+              <span id="viewer-size"></span>
+            </div>
+            <div class="viewer-tools">
+              <button type="button" class="vbtn" id="v-rotate" aria-pressed="true" title="自動回転">⟳<span>回転</span></button>
+              <button type="button" class="vbtn" id="v-wire" aria-pressed="false" title="ワイヤーフレーム">▦<span>線画</span></button>
+              <button type="button" class="vbtn" id="v-reset" title="視点を戻す">⌖<span>リセット</span></button>
+              <button type="button" class="vbtn" id="v-full" title="全画面">⤢<span>全画面</span></button>
+            </div>
+          </div>
+          <p class="viewer-hint">ドラッグで回転 ／ 右ドラッグ・2 本指で移動 ／ ホイール・ピンチで拡大</p>
+        </div>
+
+        <div class="model-list-wrap">
+          <ul class="model-list" id="model-list"></ul>
+          <div class="model-detail" id="model-detail"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- リンク集 ------------------------------------------------------ -->
+  <section class="link-section" id="links">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Links</p>
+        <h2 class="display">リンク集</h2>
         <p>リポジトリ・サイト・資料へのリンクです。カードの「QR」を押すと、その場でスマホに読み取ってもらえます。</p>
       </div>
       <div class="toolbar">
         <label class="search">
-          🔍
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="search-input" type="search" placeholder="キーワードで探す（例：センサー、Python）" aria-label="リンクを検索">
         </label>
         <div class="chips" id="chips"></div>
@@ -72,23 +281,77 @@
     </div>
   </section>
 
-  <section id="achievements">
+  <!-- 歩み ---------------------------------------------------------- -->
+  <section class="history" id="history">
     <div class="wrap">
-      <div class="section-head">
-        <h2>これまでの歩み</h2>
+      <div class="section-head reveal">
+        <p class="kicker">History</p>
+        <h2 class="display">これまでの歩み</h2>
         <p>いつ、何に取り組み、何が変わったのかの記録です。</p>
       </div>
       <ul class="timeline" id="timeline"></ul>
     </div>
   </section>
 
+  <!-- 使いはじめる -------------------------------------------------- -->
+  <section class="start" id="start">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Get Started</p>
+        <h2 class="display">使いはじめるには</h2>
+        <p>登録も申し込みも要りません。必要なところから、ひとつずつ取り入れてください。</p>
+      </div>
+
+      <ol class="flow">
+        <li class="reveal"><span>1</span><h3>ほしい道具を選ぶ</h3><p>審査書類なら FileMaker 版、日々の記録なら GAP Tracker。両方そろえる必要はありません。</p></li>
+        <li class="reveal"><span>2</span><h3>受け取る</h3><p>このページのボタンや GitHub からダウンロード。配布ファイルにデータは入っていません。</p></li>
+        <li class="reveal"><span>3</span><h3>自分の農場に合わせる</h3><p>圃場名や資材名を、自分たちのものに置き換えるところから始めます。</p></li>
+        <li class="reveal"><span>4</span><h3>困ったら聞く</h3><p>使い方の質問や「こんな項目がほしい」という要望は、GitHub の Issue で受け付けています。</p></li>
+      </ol>
+
+      <div class="faq reveal">
+        <details>
+          <summary>本当に無料で使えますか？</summary>
+          <p>はい。公開しているファイル・アプリ・手順書は無償です。FileMaker 版を開くには、iPad の FileMaker Go（無料）か、パソコンの FileMaker Pro（有償）が必要です。</p>
+        </details>
+        <details>
+          <summary>GLOBAL G.A.P 以外の GAP にも使えますか？</summary>
+          <p>いまは GLOBAL G.A.P の管理点に合わせてつくっています。使ってくださった学校からの要望を集めて、地域ごとの記録様式や他の GAP 認証への対応を進める予定です。</p>
+        </details>
+        <details>
+          <summary>農業高校でなくても使えますか？</summary>
+          <p>使えます。地域の生産者の方に、実際の経営規模で試していただく計画も進めています。記録の負担を減らすことが、GAP 取得の一歩目につながればうれしいです。</p>
+        </details>
+        <details>
+          <summary>質問や要望はどこに送ればいいですか？</summary>
+          <p>GitHub の Issue から送ってください。いただいた要望は、次の改良に反映していきます。</p>
+        </details>
+      </div>
+
+      <div class="cta-band reveal">
+        <div>
+          <h3>質問・要望・「使ってみた」の声をお待ちしています</h3>
+          <p>使ってくださった学校や農家さんの声が、次の改良のいちばんの材料です。</p>
+        </div>
+        <a class="btn btn-light" data-site="contact" href="#">お問い合わせ（GitHub） ↗</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">
-    <a data-site="school-url" href="#" target="_blank" rel="noopener"><span data-site="school">愛媛県立西条農業高等学校</span> 公式サイト ↗</a>
-    <span>&copy; <span data-site="year"></span></span>
-    <a class="spacer" id="site-contact" data-site="contact" href="#">お問い合わせ</a>
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-title" data-site="title">西農 DX アーカイブ</p>
+      <p class="footer-tag" data-site="tagline">紙の山から、気づく農場へ</p>
+    </div>
+    <div class="footer-links">
+      <a data-site="school-url" href="#" target="_blank" rel="noopener"><span data-site="school">愛媛県立西条農業高等学校</span> 公式サイト ↗</a>
+      <a href="https://github.com/agrimuitobom/sainou-dx" target="_blank" rel="noopener">このサイトのソースコード ↗</a>
+      <a href="qr.html">展示用 QR ポスター</a>
+    </div>
+    <p class="footer-copy">&copy; <span data-site="year"></span> <span data-site="school">愛媛県立西条農業高等学校</span></p>
   </div>
 </footer>
 
@@ -113,7 +376,9 @@
 <script src="data/site.js"></script>
 <script src="data/links.js"></script>
 <script src="data/achievements.js"></script>
+<script src="data/models.js"></script>
 <script src="assets/js/qr.js"></script>
 <script src="assets/js/app.js"></script>
+<script type="module" src="assets/js/viewer.js"></script>
 </body>
 </html>

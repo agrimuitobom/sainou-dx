@@ -145,6 +145,32 @@ PDF・画像・配布用ファイルは、リポジトリに置けばそのま�
 
 ---
 
+## 5-2. 3D モデルを載せる
+
+トップページの「3D モデル」で、ブラウザ上でぐるぐる回して見られます（STL / GLB / glTF / OBJ に対応）。
+
+1. `assets/models/` の中にフォルダを作り、STL などを置く（OpenSCAD のソースや zip も一緒に置くと親切です）
+2. **`data/models.js`** に `{ ... },` を 1 つ足す（書ける項目はファイル先頭のコメント参照）
+
+部品が分かれているモデルは `parts` に並べます。`transform` に OpenSCAD の `assembly()` と同じ並びで
+`translate` / `rotate` / `mirror` を書くと、「組み立て」表示のときにその位置へ置かれます。
+STL を印刷向きで書き出している場合は、その向きを戻す操作（例：`mirror([0,0,1])`）も忘れずに。
+
+```js
+  parts: [
+    { name: "本体", file: "assets/models/xxx/body.stl", color: "#f2f2ee" },
+    { name: "ふた", file: "assets/models/xxx/lid.stl",
+      transform: [["translate", [0, 0, 30.5]]] },
+    { name: "リング（×4）", file: "assets/models/xxx/ring.stl",       // 同じ部品を並べる
+      instances: [0, 1, 2, 3].map((i) => [["translate", [0, 0, 12 + i * 14]]]) },
+  ],
+```
+
+`node scripts/check-data.mjs` で、ファイルが見つからないなどの間違いをチェックできます。
+3D 表示には three.js を `assets/vendor/three/` に同梱しているので、外部の CDN が使えない環境でも動きます。
+
+---
+
 ## 6. 公開のしくみ
 
 GitHub Pages の **ブランチ配信** を使っています（設定は Settings → Pages）。
@@ -178,14 +204,19 @@ node scripts/check-data.mjs   # データの書きかたチェック
 ## ファイル構成
 
 ```
-index.html                 トップページ（実績＋リンク集）
+index.html                 トップページ（取り組み・道具・3D モデル・リンク集・歩み）
 qr.html                    展示用 QR ポスター（印刷対応）
 data/site.js               サイト名・公開 URL・展示情報      ← 編集する
 data/links.js              リンク集とカテゴリ                ← 編集する
 data/achievements.js       実績の年表                        ← 編集する
-assets/css/style.css       見た目
+data/models.js             3D モデルの一覧                   ← 編集する
+assets/css/main.css        トップページの見た目
+assets/css/style.css       展示用 QR ポスター（qr.html）の見た目
 assets/js/app.js           トップページの組み立て
 assets/js/qr.js            QR 描画（SVG / PNG）
+assets/js/viewer.js        3D モデルのプレビュー
+assets/vendor/three/       3D 表示ライブラリ three.js（同梱・MIT ライセンス）
+assets/models/             3D モデル（STL・OpenSCAD ソースなど）
 assets/vendor/qrcode*.js   QR 生成ライブラリ（同梱）
 assets/docs/               発表ポスターなどの PDF（サイトから直接開けます）
 assets/files/              配布用ファイル（FileMaker ソリューションなど）
@@ -196,7 +227,7 @@ scripts/issue-to-data.mjs  Issue の内容を data/ に追記する処理
 .nojekyll                  GitHub Pages に「そのまま配信して」と伝える印
 ```
 
-ビルド不要・依存パッケージなしの素の HTML/CSS/JS です。数年後に後輩が触っても壊れにくいことを優先しています。
+ビルド不要・依存パッケージなしの素の HTML/CSS/JS です（フォントのみ Google Fonts から読み込み、使えないときは端末のフォントで表示）。数年後に後輩が触っても壊れにくいことを優先しています。
 
 ## クレジット
 

@@ -30,7 +30,7 @@
 
   /* --- 見出し・共通テキスト ------------------------------------- */
   function fillMeta() {
-    document.title = SITE.title ? SITE.title + " | " + (SITE.school || "") : document.title;
+    document.title = SITE.title ? SITE.title + " | " + (SITE.tagline || SITE.school || "") : document.title;
     setText("[data-site='title']", SITE.title);
     setText("[data-site='school']", SITE.school);
     setText("[data-site='tagline']", SITE.tagline);
@@ -46,14 +46,19 @@
       }
     });
 
-    var contact = $("[data-site='contact']");
-    if (contact) {
+    document.querySelectorAll("[data-site='contact']").forEach(function (node) {
       if (SITE.contactUrl) {
-        contact.href = SITE.contactUrl;
-        contact.textContent = SITE.contactLabel || "お問い合わせ";
+        node.href = SITE.contactUrl;
+        node.target = "_blank";
+        node.rel = "noopener";
       } else {
-        contact.remove();
+        node.remove();
       }
+    });
+
+    if (SITE.free) {
+      setText("#free-heading", SITE.free.heading);
+      setText("#free-body", SITE.free.body);
     }
   }
 
@@ -71,7 +76,7 @@
       var value = item.value;
       if (value === "auto:links") value = LINKS.length + " 件";
       if (value === "auto:achievements") value = ACHIEVEMENTS.length + " 件";
-      var card = el("div", "stat");
+      var card = el("div", "stat reveal");
       card.appendChild(el("b", null, value));
       card.appendChild(el("span", null, item.label || ""));
       box.appendChild(card);
@@ -203,7 +208,7 @@
     var box = $("#timeline");
     if (!box) return;
     ACHIEVEMENTS.forEach(function (item) {
-      var li = el("li");
+      var li = el("li", "reveal");
       li.appendChild(el("div", "date", item.date || ""));
       var h3 = el("h3", null, item.title || "");
       if (item.sample) {
@@ -272,6 +277,41 @@
     });
   }
 
+  /* --- スマホ用メニュー ------------------------------------------ */
+  function setupNav() {
+    var btn = $(".nav-toggle");
+    var header = $(".site-header");
+    if (!btn || !header) return;
+    btn.addEventListener("click", function () {
+      var open = header.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    header.querySelectorAll(".header-nav a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        header.classList.remove("is-open");
+        btn.setAttribute("aria-expanded", "false");
+      });
+    });
+    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 24); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* --- スクロールでふわっと表示 ---------------------------------- */
+  function setupReveal() {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      items.forEach(function (n) { n.classList.add("is-in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (n) { io.observe(n); });
+  }
+
   /* --- 起動 ------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", function () {
     fillMeta();
@@ -280,8 +320,10 @@
     renderCards();
     renderAchievements();
     setupModal();
+    setupNav();
+    setupReveal();
 
-    window.QR.renderInto($("#hero-qr"), pageUrl(), { cellSize: 4, margin: 6, label: SITE.title });
+    if ($("#hero-qr")) window.QR.renderInto($("#hero-qr"), pageUrl(), { cellSize: 4, margin: 6, label: SITE.title });
 
     var search = $("#search-input");
     if (search) {
