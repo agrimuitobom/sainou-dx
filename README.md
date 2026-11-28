@@ -233,3 +233,12 @@ scripts/issue-to-data.mjs  Issue の内容を data/ に追記する処理
 
 QR コードの生成には [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator)（Kazuhiko Arase 氏、MIT ライセンス）を同梱して使用しています。
 「QR コード」は株式会社デンソーウェーブの登録商標です。
+
+---
+
+## ライセンス
+
+- プログラム（HTML / CSS / JavaScript、scripts、FileMaker ファイル）… [MIT License](LICENSE)
+- 3D モデル・資料・サイトの文章 … [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)
+
+どちらも商用利用・改変・再配布ができます。くわしくは [LICENSE-CONTENT.md](LICENSE-CONTENT.md) を見てください。

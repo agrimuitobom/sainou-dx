@@ -26,6 +26,8 @@
  *   downloads   … [{ label: "STL 一式（zip）", url: "assets/models/xxx/xxx.zip" }]（省略すると file を出します）
  *   link        … 関連するリポジトリや資料の URL（省略可）
  *   sample      … サンプルの印
+ *
+ * ※ ここに載せた 3D モデルは CC BY 4.0 で公開されます（LICENSE-CONTENT.md）
  * ===================================================================== */
 
 window.MODELS = [
