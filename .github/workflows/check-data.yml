@@ -3,7 +3,7 @@ name: Check data files
 
 on:
   push:
-    paths: ["data/**", "scripts/**", ".github/workflows/check-data.yml"]
+    paths: ["data/**", "scripts/**", "assets/models/**", ".github/workflows/check-data.yml"]
   pull_request:
     paths: ["data/**", "scripts/**"]
   workflow_dispatch:

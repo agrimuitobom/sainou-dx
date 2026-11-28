@@ -9,7 +9,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const files = ["data/site.js", "data/links.js", "data/achievements.js"];
+const files = ["data/site.js", "data/links.js", "data/achievements.js", "data/models.js"];
 
 const sandbox = { window: {}, location: { href: "" } };
 sandbox.globalThis = sandbox;
@@ -27,7 +27,7 @@ for (const file of files) {
   }
 }
 
-const { SITE = {}, LINKS = [], CATEGORIES = [], ACHIEVEMENTS = [] } = sandbox.window;
+const { SITE = {}, LINKS = [], CATEGORIES = [], ACHIEVEMENTS = [], MODELS = [] } = sandbox.window;
 const KINDS = ["github", "site", "slide", "doc", "video", "form", "app"];
 const categoryIds = CATEGORIES.map((c) => c.id);
 
@@ -64,6 +64,24 @@ ACHIEVEMENTS.forEach((item, i) => {
   if (!item.date) warnings.push(`${where}: date（"2025.04" など）を入れると並びが分かりやすくなります。`);
 });
 
+const MODEL_EXT = ["stl", "glb", "gltf", "obj"];
+const localFile = (url) => !/^https?:\/\//.test(url);
+MODELS.forEach((m, i) => {
+  const where = `data/models.js の ${i + 1} 番目（${m.title || "無題"}）`;
+  if (!m.title) errors.push(`${where}: title がありません。`);
+  const parts = m.parts && m.parts.length ? m.parts : [{ name: "本体", file: m.file }];
+  if (!m.file && !(m.parts && m.parts.length)) errors.push(`${where}: file か parts のどちらかを書いてください。`);
+  parts.forEach((p) => {
+    if (!p.file) { errors.push(`${where}: 部品「${p.name || "?"}」に file がありません。`); return; }
+    const kind = (p.file.split("?")[0].match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase();
+    if (!MODEL_EXT.includes(kind)) errors.push(`${where}: ${p.file} は未対応の形式です（${MODEL_EXT.join(", ")}）。`);
+    if (localFile(p.file) && !fs.existsSync(path.join(root, p.file))) errors.push(`${where}: ${p.file} が見つかりません。ファイル名とフォルダを確認してください。`);
+  });
+  [m.thumb, ...(m.downloads || []).map((d) => d.url)].filter(Boolean).forEach((f) => {
+    if (localFile(f) && !fs.existsSync(path.join(root, f))) warnings.push(`${where}: ${f} が見つかりません。`);
+  });
+});
+
 const ids = new Set();
 CATEGORIES.forEach((c) => {
   if (!c.id || !c.name) errors.push(`data/links.js の CATEGORIES: id と name は必須です。`);
@@ -71,7 +89,7 @@ CATEGORIES.forEach((c) => {
   ids.add(c.id);
 });
 
-console.log(`リンク ${LINKS.length} 件 / カテゴリ ${CATEGORIES.length} 件 / 実績 ${ACHIEVEMENTS.length} 件`);
+console.log(`リンク ${LINKS.length} 件 / カテゴリ ${CATEGORIES.length} 件 / 実績 ${ACHIEVEMENTS.length} 件 / 3D モデル ${MODELS.length} 件`);
 warnings.forEach((w) => console.log(`⚠ ${w}`));
 errors.forEach((e) => console.error(`✖ ${e}`));
 
