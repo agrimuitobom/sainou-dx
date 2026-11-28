@@ -332,7 +332,8 @@ function renderDetail(m) {
     : (m.file ? [{ label: ext(m.file).toUpperCase() + " をダウンロード", url: m.file }] : []);
   if (m.download !== false) {
     files.forEach((f, i) => {
-      const a = el("a", i === 0 ? "btn btn-primary" : "btn btn-ghost", "⬇ " + f.label);
+      const a = el("a", i === 0 ? "btn btn-primary" : "btn btn-ghost");
+      a.append(window.SITE_ICON ? window.SITE_ICON("download") : "", " " + f.label);
       a.href = f.url;
       a.setAttribute("download", "");
       dls.appendChild(a);
@@ -350,7 +351,8 @@ function renderDetail(m) {
     }
   }
   if (m.link) {
-    const a = el("a", "btn btn-ghost", "関連リンク ↗");
+    const a = el("a", "btn btn-ghost", "関連リンク ");
+    if (window.SITE_ICON) a.append(window.SITE_ICON("external"));
     a.href = m.link;
     a.target = "_blank";
     a.rel = "noopener";
