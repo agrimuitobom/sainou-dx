@@ -162,7 +162,8 @@ async function show(model, partIndex) {
   const parts = model.parts && model.parts.length
     ? model.parts
     : [{ name: model.title, file: model.file, color: model.color }];
-  const list = partIndex >= 0 ? [parts[partIndex]] : parts;
+  // assembly: false の部品（別バージョンなど）は組み立て表示に出さない
+  const list = partIndex >= 0 ? [parts[partIndex]] : parts.filter((p) => p.assembly !== false);
 
   let loaded;
   try {
