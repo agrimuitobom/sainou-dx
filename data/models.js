@@ -15,6 +15,7 @@
  *                 transform は OpenSCAD と同じ書き方・同じ順番（外側から内側へ）で、
  *                 「組み立て」表示のときの部品の置き場所になります（省略すると原点のまま）
  *                 同じ部品をいくつも並べるときは transform の代わりに instances: [transform, transform, ...]
+ *                 ref: true を付けた部品は「印刷しない参考の形」（センサー基板など）として扱います
  *   description … 何に使うものか、1〜2 行で
  *   specs       … [["材料", "PETG"], ["印刷", "サポート不要"]] のような [項目, 内容] の並び
  *   tags        … ["3D プリント", "ラズパイ"] のような目印
@@ -137,6 +138,41 @@ window.MODELS = [
     ],
     link: "qr-labels.html",
     linkLabel: "QR シールを印刷する",
+  },
+
+  {
+    title: "土壌水分センサー用 防水キャップ＋深さストッパー",
+    description:
+      "静電容量式の土壌水分センサー（v1.2 / v2.0、基板 98 × 23 mm）の上部を前後から挟んで覆うキャップです。" +
+      "下端のつばが地面に当たるので、毎回同じ深さで挿さり、測るたびの値のばらつきを抑えられます。" +
+      "土に切れ目を入れる下穴へらも付けました。圃場用 Pico W センサーケースと組み合わせると、土の水分も自動で記録できます。",
+    up: "z",
+    unit: "mm",
+    year: "2026",
+    view: 25,
+    thumb: "assets/models/soil-moisture-cap/preview.png",
+    tags: ["3D プリント", "土壌水分", "Raspberry Pi Pico W", "センサー", "OpenSCAD"],
+    specs: [
+      ["対象", "静電容量式 土壌水分センサー v1.2 / v2.0（98 × 23 mm）"],
+      ["推奨材料", "PETG か ASA（白・明るい色）"],
+      ["印刷", "キャップは外側の面を下に置く。サポート不要"],
+      ["必要なもの", "M3 タッピングねじ 10 mm ×4、シリコンシーラント"],
+      ["挿す深さ", "つばの下から約 68 mm（基板の白線までを土に入れる）"],
+    ],
+    parts: [
+      { name: "キャップ前", file: "assets/models/soil-moisture-cap/front.stl", color: "#f4f4f0",
+        transform: [["rotate", [90, 0, 0]], ["translate", [0, 0, -9.8]]] },
+      { name: "キャップ後ろ", file: "assets/models/soil-moisture-cap/back.stl", color: "#dcdcd6",
+        transform: [["rotate", [-90, 0, 0]], ["translate", [0, 0, -6.3]]] },
+      { name: "下穴へら", file: "assets/models/soil-moisture-cap/pilot.stl", color: "#8fd0f5",
+        transform: [["translate", [60, -50, -98]], ["rotate", [0, 0, 90]]] },
+      { name: "センサー（目安）", file: "assets/models/soil-moisture-cap/dummy.stl", color: "#3a3f3c", ref: true },
+    ],
+    downloads: [
+      { label: "STL 一式＋組立メモ（zip）", url: "assets/models/soil-moisture-cap/soil-moisture-cap.zip" },
+      { label: "組立メモ", url: "assets/models/soil-moisture-cap/README_組立メモ.md" },
+      { label: "OpenSCAD ソース", url: "assets/models/soil-moisture-cap/soil_moisture_cap.scad" },
+    ],
   },
 
   // ↓ この目印の行は消さないでください

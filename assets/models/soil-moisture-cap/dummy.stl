@@ -1,0 +1,282 @@
+solid OpenSCAD_Model
+  facet normal -1 0 0
+    outer loop
+      vertex -11.5 -0.799999 -90
+      vertex -11.5 0.799999 0
+      vertex -11.5 0.799999 -90
+    endloop
+  endfacet
+  facet normal -1 -0 0
+    outer loop
+      vertex -11.5 0.799999 0
+      vertex -11.5 -0.799999 -90
+      vertex -11.5 -0.799999 0
+    endloop
+  endfacet
+  facet normal 0.8 0 -0.6
+    outer loop
+      vertex 11.5 -0.799999 -90
+      vertex 5.5 0.799999 -98
+      vertex 11.5 0.799999 -90
+    endloop
+  endfacet
+  facet normal 0.8 0 -0.6
+    outer loop
+      vertex 5.5 0.799999 -98
+      vertex 11.5 -0.799999 -90
+      vertex 5.5 -0.799999 -98
+    endloop
+  endfacet
+  facet normal 1 -0 0
+    outer loop
+      vertex 11.5 -0.799999 0
+      vertex 11.5 0.799999 -90
+      vertex 11.5 0.799999 0
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 11.5 0.799999 -90
+      vertex 11.5 -0.799999 0
+      vertex 11.5 -0.799999 -90
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 5 0.799999 0
+      vertex 11.5 -0.799999 0
+      vertex 11.5 0.799999 0
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex -5 0.799999 0
+      vertex 11.5 -0.799999 0
+      vertex 5 0.799999 0
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex -11.5 -0.799999 0
+      vertex -5 0.799999 0
+      vertex -11.5 0.799999 0
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex -5 0.799999 0
+      vertex -11.5 -0.799999 0
+      vertex 11.5 -0.799999 0
+    endloop
+  endfacet
+  facet normal -0.8 0 -0.6
+    outer loop
+      vertex -5.5 -0.799999 -98
+      vertex -11.5 0.799999 -90
+      vertex -5.5 0.799999 -98
+    endloop
+  endfacet
+  facet normal -0.8 -0 -0.6
+    outer loop
+      vertex -11.5 0.799999 -90
+      vertex -5.5 -0.799999 -98
+      vertex -11.5 -0.799999 -90
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -5.5 -0.799999 -98
+      vertex 5.5 0.799999 -98
+      vertex 5.5 -0.799999 -98
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 5.5 0.799999 -98
+      vertex -5.5 -0.799999 -98
+      vertex -5.5 0.799999 -98
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -5 0.799999 0
+      vertex 5 0.799999 6
+      vertex -5 0.799999 6
+    endloop
+  endfacet
+  facet normal 0 -1 -0
+    outer loop
+      vertex 5 0.799999 6
+      vertex -5 0.799999 0
+      vertex 5 0.799999 0
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 11.5 0.799999 0
+      vertex 5 0.799999 -1
+      vertex 5 0.799999 0
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 5 0.799999 -1
+      vertex 11.5 0.799999 -90
+      vertex -5 0.799999 -1
+    endloop
+  endfacet
+  facet normal 0 1 -0
+    outer loop
+      vertex 11.5 0.799999 -90
+      vertex 5 0.799999 -1
+      vertex 11.5 0.799999 0
+    endloop
+  endfacet
+  facet normal 0 1 -0
+    outer loop
+      vertex -5 0.799999 -1
+      vertex -11.5 0.799999 0
+      vertex -5 0.799999 0
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -11.5 0.799999 -90
+      vertex -5 0.799999 -1
+      vertex 11.5 0.799999 -90
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -5 0.799999 -1
+      vertex -11.5 0.799999 -90
+      vertex -11.5 0.799999 0
+    endloop
+  endfacet
+  facet normal 0 1 -0
+    outer loop
+      vertex 5.5 0.799999 -98
+      vertex -11.5 0.799999 -90
+      vertex 11.5 0.799999 -90
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -11.5 0.799999 -90
+      vertex 5.5 0.799999 -98
+      vertex -5.5 0.799999 -98
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -11.5 -0.799999 -90
+      vertex 11.5 -0.799999 0
+      vertex -11.5 -0.799999 0
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -11.5 -0.799999 -90
+      vertex 11.5 -0.799999 -90
+      vertex 11.5 -0.799999 0
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -5.5 -0.799999 -98
+      vertex 11.5 -0.799999 -90
+      vertex -11.5 -0.799999 -90
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 11.5 -0.799999 -90
+      vertex -5.5 -0.799999 -98
+      vertex 5.5 -0.799999 -98
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 5 0.799999 0
+      vertex 5 6.3 6
+      vertex 5 0.799999 6
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 5 6.3 6
+      vertex 5 0.799999 0
+      vertex 5 6.3 -1
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 5 6.3 -1
+      vertex 5 0.799999 0
+      vertex 5 0.799999 -1
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex -5 6.3 6
+      vertex 5 0.799999 6
+      vertex 5 6.3 6
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 5 0.799999 6
+      vertex -5 6.3 6
+      vertex -5 0.799999 6
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -5 0.799999 -1
+      vertex 5 6.3 -1
+      vertex 5 0.799999 -1
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 5 6.3 -1
+      vertex -5 0.799999 -1
+      vertex -5 6.3 -1
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -5 0.799999 0
+      vertex -5 6.3 -1
+      vertex -5 0.799999 -1
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -5 6.3 -1
+      vertex -5 0.799999 0
+      vertex -5 6.3 6
+    endloop
+  endfacet
+  facet normal -1 -0 0
+    outer loop
+      vertex -5 6.3 6
+      vertex -5 0.799999 0
+      vertex -5 0.799999 6
+    endloop
+  endfacet
+  facet normal 0 1 -0
+    outer loop
+      vertex 5 6.3 -1
+      vertex -5 6.3 6
+      vertex 5 6.3 6
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -5 6.3 6
+      vertex 5 6.3 -1
+      vertex -5 6.3 -1
+    endloop
+  endfacet
+endsolid OpenSCAD_Model

@@ -281,7 +281,7 @@ function renderList() {
     }
     const txt = el("span", "model-item-text");
     txt.appendChild(el("b", null, m.title));
-    txt.appendChild(el("small", null, [m.year, m.parts ? m.parts.length + " 部品" : ext(m.file).toUpperCase()].filter(Boolean).join(" ・ ")));
+    txt.appendChild(el("small", null, [m.year, m.parts ? m.parts.filter((p) => !p.ref).length + " 部品" : ext(m.file).toUpperCase()].filter(Boolean).join(" ・ ")));
     btn.appendChild(txt);
     if (m.sample) btn.appendChild(el("span", "badge-sample", "サンプル"));
     btn.addEventListener("click", () => { renderDetail(m); show(m, -1); });
@@ -301,7 +301,7 @@ function renderDetail(m) {
     const row = el("div", "part-chips");
     row.setAttribute("role", "group");
     row.setAttribute("aria-label", "表示する部品");
-    [{ name: "組み立て", i: -1 }].concat(m.parts.map((p, i) => ({ name: p.name, i }))).forEach((p) => {
+    [{ name: "組み立て", i: -1 }].concat(m.parts.map((p, i) => ({ name: p.name, i, ref: p.ref })).filter((p) => !p.ref)).forEach((p) => {
       const b = el("button", "part-chip", p.name);
       b.type = "button";
       b.dataset.part = p.i;
@@ -344,7 +344,7 @@ function renderDetail(m) {
     if (m.parts) {
       const each = el("details", "part-files");
       each.appendChild(el("summary", null, "部品ごとの STL"));
-      m.parts.forEach((p) => {
+      m.parts.filter((p) => !p.ref).forEach((p) => {
         const a = el("a", null, p.name + "（" + p.file.split("/").pop() + "）");
         a.href = p.file;
         a.setAttribute("download", "");
