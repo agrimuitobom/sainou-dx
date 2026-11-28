@@ -1,0 +1,8 @@
+この 3D モデル（STL・OpenSCAD ソース・組立メモ）は CC BY 4.0 で公開しています。
+商用利用・改変・再配布ができます。使うときは次の出典を書き添えてください。
+
+  出典：愛媛県立西条農業高等学校「西農 DX アーカイブ」
+  https://agrimuitobom.github.io/sainou-dx/ （CC BY 4.0）
+
+ライセンス本文：https://creativecommons.org/licenses/by/4.0/deed.ja
+無償・無保証です。屋外で使う場合は、材料や固定方法を各自で確認してください。

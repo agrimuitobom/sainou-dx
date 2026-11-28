@@ -506,6 +506,8 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
 .footer-links { display: grid; gap: .4rem; justify-items: end; }
 .footer-links a { color: rgba(255,255,255,.75); text-decoration: none; }
 .footer-links a:hover { color: #fff; }
+.footer-license { display: block; margin-top: .4rem; line-height: 1.8; }
+.footer-license a { color: rgba(255,255,255,.7); }
 .footer-copy { grid-column: 1 / -1; margin: 1.6rem 0 0; padding-top: 1.6rem; border-top: 1px solid var(--line-dark); font-size: .76rem; color: rgba(255,255,255,.45); }
 @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; } .footer-links { justify-items: start; } }
 
