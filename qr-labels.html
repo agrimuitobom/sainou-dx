@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圃場ラベル印刷 | 西農 DX アーカイブ</title>
+<meta name="description" content="QR 圃場杭に貼る QR シールと圃場名シールを、実寸で印刷できるページです。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23275536'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 27V13'/%3E%3Cpath d='M16 17c0-5 3.5-8.5 9-9 0 5.5-3.5 9-9 9Z'/%3E%3Cpath d='M16 21c0-4.5-3-7.5-8-8 0 5 3 8 8 8Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Outfit:wght@500&display=swap">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+  body { background: var(--paper); }
+  .tool-header { background: var(--forest-950); color: #fff; }
+  .tool-header .wrap { display: flex; align-items: center; gap: 1rem; min-height: 64px; }
+  .tool-header .brand { color: #fff; }
+  .tool-header .back { margin-left: auto; color: rgba(255,255,255,.8); text-decoration: none; font-size: .88rem; display: inline-flex; align-items: center; gap: .35rem; }
+  .tool-header .back:hover { color: #fff; }
+  .labels-page { padding: clamp(40px, 7vw, 72px) 0 80px; }
+  .labels-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; position: sticky; top: 20px; }
+  .field { display: grid; gap: .35rem; margin-bottom: 1.1rem; }
+  .field label, .field .label { font-size: .84rem; font-weight: 700; }
+  .field small { color: var(--ink-soft); font-size: .76rem; line-height: 1.6; }
+  .field input[type="url"], .field input[type="text"], .field input[type="number"], .field textarea {
+    font: inherit; font-size: .92rem; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); width: 100%;
+  }
+  .field textarea { min-height: 150px; resize: vertical; line-height: 1.7; }
+  .field input:focus, .field textarea:focus { outline: 0; border-color: var(--leaf-500); box-shadow: 0 0 0 4px var(--leaf-100); }
+  .check { display: flex; align-items: flex-start; gap: .5rem; font-size: .86rem; }
+  .check input { margin-top: .35rem; accent-color: var(--forest-700); }
+  .param-row { display: none; }
+  .param-on .param-row { display: grid; }
+  .panel .btn { width: 100%; }
+  .note { font-size: .78rem; color: var(--ink-soft); margin: 1rem 0 0; line-height: 1.7; }
+
+  .sheet { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 10mm; box-shadow: var(--shadow); overflow-x: auto; }
+  .sheet-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; gap: 1rem; flex-wrap: wrap; }
+  .sheet-head h2 { font-family: var(--serif); font-size: 1.3rem; margin: 0; }
+  .sheet-head p { margin: 0; font-size: .8rem; color: var(--ink-soft); }
+  .label-list { display: flex; flex-wrap: wrap; gap: 4mm; }
+  .label-set { display: grid; gap: 2mm; justify-items: center; break-inside: avoid; page-break-inside: avoid; }
+  .qr-sticker { width: 50mm; height: 50mm; border: .2mm dashed #b9b4a6; display: grid; place-items: center; background: #fff; }
+  .qr-sticker svg { width: 46mm; height: 46mm; display: block; }
+  .name-sticker {
+    width: 66mm; height: 14mm; border: .2mm dashed #b9b4a6; display: grid; place-items: center; text-align: center;
+    font-weight: 700; font-size: 5.2mm; letter-spacing: .04em; line-height: 1.1; padding: 0 2mm; overflow: hidden; color: #111;
+  }
+  .empty-labels { color: var(--ink-soft); font-size: .9rem; padding: 2rem 0; }
+
+  @media (max-width: 860px) {
+    .labels-grid { grid-template-columns: 1fr; }
+    .panel { position: static; }
+  }
+
+  @page { size: A4 portrait; margin: 10mm; }
+  @media print {
+    body { background: #fff; }
+    .tool-header, .panel, .sheet-head, .no-print { display: none !important; }
+    .labels-page { padding: 0; }
+    .labels-page .wrap { width: auto; }
+    .labels-grid { display: block; }
+    .sheet { border: 0; box-shadow: none; padding: 0; border-radius: 0; overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7Z"/></symbol>
+</svg>
+
+<header class="tool-header">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M16 28V13" /><path d="M16 17c0-5 3.5-8.5 9-9 0 5.5-3.5 9-9 9Z" /><path d="M16 21c0-4.5-3-7.5-8-8 0 5 3 8 8 8Z" /></svg>
+      </span>
+      <span class="brand-text">圃場ラベル印刷<small>QR 圃場杭用のシール</small></span>
+    </a>
+    <a class="back" href="./#models"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>トップへ戻る</a>
+  </div>
+</header>
+
+<main class="labels-page">
+  <div class="wrap labels-grid">
+    <form class="panel" id="label-form" autocomplete="off">
+      <div class="field">
+        <label for="lb-url">QR で開く URL</label>
+        <input id="lb-url" type="url" value="https://gaptracker-a5fa0.web.app/" required>
+        <small>記録アプリなど、圃場でスマホから開きたいページの URL です。</small>
+      </div>
+
+      <div class="field">
+        <label class="check"><input id="lb-param" type="checkbox"> URL の後ろに圃場名を付ける</label>
+        <small>アプリが URL から圃場名を受け取れる場合だけ使います（例：…/?field=第1ハウス）。</small>
+      </div>
+      <div class="field param-row">
+        <label for="lb-param-name">パラメーター名</label>
+        <input id="lb-param-name" type="text" value="field">
+      </div>
+
+      <div class="field">
+        <label for="lb-names">圃場名（1 行に 1 つ）</label>
+        <textarea id="lb-names">第1ハウス
+第2ハウス
+露地 A
+露地 B</textarea>
+      </div>
+
+      <div class="field">
+        <label for="lb-copies">同じラベルの枚数</label>
+        <input id="lb-copies" type="number" min="1" max="20" value="1">
+      </div>
+
+      <button class="btn btn-primary" type="button" id="lb-print"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg> A4 で印刷する</button>
+      <p class="note">
+        QR は 50 mm 角、圃場名は 66 × 14 mm で、杭のくぼみにちょうど収まる大きさです。
+        印刷の設定は「倍率 100%（実際のサイズ）」にしてください。
+        屋外で使うので、耐水のシール用紙に印刷するか、上から透明の保護シートを貼ると長持ちします。
+      </p>
+    </form>
+
+    <section class="sheet" aria-label="印刷プレビュー">
+      <div class="sheet-head">
+        <h2>印刷プレビュー</h2>
+        <p id="lb-count"></p>
+      </div>
+      <div class="label-list" id="lb-list"></div>
+    </section>
+  </div>
+</main>
+
+<script src="assets/vendor/qrcode.js"></script>
+<script src="assets/vendor/qrcode_UTF8.js"></script>
+<script src="assets/js/qr.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("label-form");
+
+  function urlFor(base, name) {
+    if (!$("lb-param").checked) return base;
+    var key = ($("lb-param-name").value || "field").trim();
+    var sep = base.indexOf("?") >= 0 ? "&" : "?";
+    return base + sep + encodeURIComponent(key) + "=" + encodeURIComponent(name);
+  }
+
+  function render() {
+    form.classList.toggle("param-on", $("lb-param").checked);
+    var base = $("lb-url").value.trim();
+    var names = $("lb-names").value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var copies = Math.min(20, Math.max(1, parseInt($("lb-copies").value, 10) || 1));
+    var list = $("lb-list");
+    list.innerHTML = "";
+
+    if (!base || !names.length) {
+      var empty = document.createElement("p");
+      empty.className = "empty-labels";
+      empty.textContent = "URL と圃場名を入れると、ここにラベルが並びます。";
+      list.appendChild(empty);
+      $("lb-count").textContent = "";
+      return;
+    }
+
+    var total = 0;
+    names.forEach(function (name) {
+      var url = urlFor(base, name);
+      for (var i = 0; i < copies; i++) {
+        var set = document.createElement("div");
+        set.className = "label-set";
+        var qr = document.createElement("div");
+        qr.className = "qr-sticker";
+        window.QR.renderInto(qr, url, { cellSize: 4, margin: 0, level: "M", label: name });
+        var nm = document.createElement("div");
+        nm.className = "name-sticker";
+        nm.textContent = name;
+        set.appendChild(qr);
+        set.appendChild(nm);
+        list.appendChild(set);
+        total++;
+      }
+    });
+    $("lb-count").textContent = total + " 組（点線で切り取ってください）";
+  }
+
+  ["lb-url", "lb-param", "lb-param-name", "lb-names", "lb-copies"].forEach(function (id) {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  $("lb-print").addEventListener("click", function () { window.print(); });
+  render();
+})();
+</script>
+</body>
+</html>

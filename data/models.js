@@ -21,10 +21,12 @@
  *   color       … 表示色（"#4f9d69" など。省略可）
  *   up          … モデルの上方向。STL / OBJ は "z"（OpenSCAD・スライサーと同じ）、glTF は "y" が既定
  *   unit        … 寸法の単位（省略すると "mm"）
+ *   view        … 最初に見る向き。水平方向に何度まわすか（正面が裏を向いて見えるときは 180）
  *   thumb       … 一覧に出す画像（省略可）
  *   year        … "2026" など
  *   downloads   … [{ label: "STL 一式（zip）", url: "assets/models/xxx/xxx.zip" }]（省略すると file を出します）
  *   link        … 関連するリポジトリや資料の URL（省略可）
+ *   linkLabel   … そのボタンの文言（省略すると「関連リンク」）
  *   sample      … サンプルの印
  *
  * ※ ここに載せた 3D モデルは CC BY 4.0 で公開されます（LICENSE-CONTENT.md）
@@ -102,6 +104,39 @@ window.MODELS = [
       { label: "組立メモ", url: "assets/models/pico-field-case/README_組立メモ.md" },
       { label: "OpenSCAD ソース", url: "assets/models/pico-field-case/field_sensor_case.scad" },
     ],
+  },
+
+  {
+    title: "QR 圃場杭（圃場ラベル）",
+    view: 180,
+    description:
+      "圃場や畝に立てて、スマホで QR を読むとその圃場の記録画面が開くようにする杭です。" +
+      "プレートの表には 50 mm 角の QR シールと圃場名シールを貼るくぼみがあり、背面のソケットに杭を差し込みます。" +
+      "電子部品は要らず、印刷してシールを貼るだけで「圃場に立ったまま記録する」入口になります。",
+    up: "z",
+    unit: "mm",
+    year: "2026",
+    thumb: "assets/models/qr-field-stake/preview.png",
+    tags: ["3D プリント", "QR コード", "圃場管理", "GAP", "OpenSCAD"],
+    specs: [
+      ["推奨材料", "PETG か ASA。PLA は屋外の長期使用に向かない"],
+      ["印刷", "プレートは表を下、杭は平らな面を下に寝かせる。サポート不要"],
+      ["シール", "QR 50 mm 角＋圃場名 66 × 14 mm。「圃場ラベル印刷」ページで実寸印刷できる"],
+      ["抜け止め", "M3 ボルト約 25 mm・針金・結束バンドのどれか"],
+    ],
+    parts: [
+      { name: "QR プレート", file: "assets/models/qr-field-stake/plate.stl", color: "#f4f4f0",
+        transform: [["translate", [0, 0, 162]], ["rotate", [90, 0, 0]]] },
+      { name: "杭", file: "assets/models/qr-field-stake/stake.stl", color: "#c98a4b",
+        transform: [["translate", [0, -3.35, 0]], ["rotate", [0, -90, 90]]] },
+    ],
+    downloads: [
+      { label: "STL 一式＋組立メモ（zip）", url: "assets/models/qr-field-stake/qr-field-stake.zip" },
+      { label: "組立メモ", url: "assets/models/qr-field-stake/README_組立メモ.md" },
+      { label: "OpenSCAD ソース", url: "assets/models/qr-field-stake/qr_field_stake.scad" },
+    ],
+    link: "qr-labels.html",
+    linkLabel: "QR シールを印刷する",
   },
 
   // ↓ この目印の行は消さないでください

@@ -27,9 +27,9 @@ function opMatrix(op) {
   const m = new THREE.Matrix4();
   if (name === "translate") return m.makeTranslation(v[0] || 0, v[1] || 0, v[2] || 0);
   if (name === "rotate") {
-    // OpenSCAD の rotate([x,y,z]) は X → Y → Z の順に回す
+    // OpenSCAD の rotate([x,y,z]) は X → Y → Z の順に回す（行列では Rz·Ry·Rx。three.js の "ZYX" と同じ）
     const d = THREE.MathUtils.DEG2RAD;
-    return m.makeRotationFromEuler(new THREE.Euler((v[0] || 0) * d, (v[1] || 0) * d, (v[2] || 0) * d, "XYZ"));
+    return m.makeRotationFromEuler(new THREE.Euler((v[0] || 0) * d, (v[1] || 0) * d, (v[2] || 0) * d, "ZYX"));
   }
   if (name === "scale") return m.makeScale(v[0] ?? 1, v[1] ?? 1, v[2] ?? 1);
   if (name === "mirror") {
@@ -214,7 +214,8 @@ async function show(model, partIndex) {
   const radius = size.length() * 0.5 || 1; // 外接球の半径
   shadowPlane.scale.setScalar(radius * 8);
   shadowPlane.position.y = 0;
-  keyLight.position.set(radius * 1.6, radius * 3.2, radius * 2.2);
+  keyLight.position.set(radius * 1.6, radius * 3.2, radius * 2.2)
+    .applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(model.view || 0));
   keyLight.target.position.set(0, size.y / 2, 0);
   const cam = keyLight.shadow.camera;
   cam.left = cam.bottom = -radius * 2.5;
@@ -228,7 +229,9 @@ async function show(model, partIndex) {
   const vHalf = THREE.MathUtils.degToRad(camera.fov / 2);
   const hHalf = Math.atan(Math.tan(vHalf) * camera.aspect);
   const dist = radius / Math.sin(Math.min(vHalf, hHalf)) * 0.98;
-  const dir = new THREE.Vector3(0.9, 0.62, 1.15).normalize();
+  // model.view … 最初に見る向き（水平方向に何度まわすか）。正面が奥を向いているモデルは 180
+  const dir = new THREE.Vector3(0.9, 0.62, 1.15).normalize()
+    .applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(model.view || 0));
   camera.near = dist / 100;
   camera.far = dist * 100;
   camera.updateProjectionMatrix();
@@ -351,11 +354,14 @@ function renderDetail(m) {
     }
   }
   if (m.link) {
-    const a = el("a", "btn btn-ghost", "関連リンク ");
-    if (window.SITE_ICON) a.append(window.SITE_ICON("external"));
+    const external = /^https?:\/\//.test(m.link);
+    const a = el("a", "btn btn-ghost", (m.linkLabel || "関連リンク") + " ");
+    if (window.SITE_ICON) a.append(window.SITE_ICON(external ? "external" : "arrow"));
     a.href = m.link;
-    a.target = "_blank";
-    a.rel = "noopener";
+    if (external) {
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
     dls.appendChild(a);
   }
   box.appendChild(dls);
