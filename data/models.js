@@ -16,6 +16,7 @@
  *                 「組み立て」表示のときの部品の置き場所になります（省略すると原点のまま）
  *                 同じ部品をいくつも並べるときは transform の代わりに instances: [transform, transform, ...]
  *                 ref: true を付けた部品は「印刷しない参考の形」（センサー基板など）として扱います
+ *                 assembly: false を付けた部品は、部品ボタンでは見られるが「組み立て」には出ません（別バージョンなど）
  *   description … 何に使うものか、1〜2 行で
  *   specs       … [["材料", "PETG"], ["印刷", "サポート不要"]] のような [項目, 内容] の並び
  *   tags        … ["3D プリント", "ラズパイ"] のような目印
@@ -74,16 +75,18 @@ window.MODELS = [
       "圃場の支柱に取り付ける、温湿度センサー（DHT22 / SHT31）用のケースです。" +
       "皿を重ねたシェルターがセンサーを直射日光と雨から守りつつ風を通し、" +
       "Raspberry Pi Pico W を収めたボックスは支柱の下に縦向きで固定します。" +
-      "STL はすべて印刷する向きで出力してあり、サポート材なしで印刷できます。",
+      "STL はすべて印刷する向きで出力してあり、サポート材なしで印刷できます。" +
+      "土壌水分センサーも一緒につなぐ場合は、ケーブルの切り欠きが 3 つある「3 穴版」のボックスとフタを使ってください。",
     up: "z",
     unit: "mm",
     year: "2026",
     thumb: "assets/models/pico-field-case/preview.png",
-    tags: ["3D プリント", "Raspberry Pi Pico W", "温湿度センサー", "圃場", "OpenSCAD"],
+    tags: ["3D プリント", "Raspberry Pi Pico W", "温湿度センサー", "土壌水分", "圃場", "OpenSCAD"],
     specs: [
       ["推奨材料", "PETG（できれば白）か ASA。シェルターは必ず白（濃い色は気温が高めに出る）"],
       ["印刷", "積層 0.2 mm・壁 3 周以上・インフィル 25% 以上。サポート不要"],
       ["枚数", "ボックス・フタ・キャップ・土台 各 1、リング 4"],
+      ["3 穴版", "土壌水分センサーも同じ Pico W につなぐときは、ボックスとフタを 3 穴版にする（ケーブル 3 本）"],
       ["金具", "M3 全ネジ 約 95 mm×3・M3 ナット×6／フタ M3 タッピング×4／Pico M2 タッピング×4"],
       ["設置", "センサーは地面から 1.2〜1.5 m。ボックスは切り欠きと水抜き穴を下に"],
     ],
@@ -99,6 +102,8 @@ window.MODELS = [
       { name: "ボックスのフタ", file: "assets/models/pico-field-case/lid.stl", color: "#5b84b1",
         transform: [["translate", [90, 0, -150]], ["rotate", [0, -90, 0]], ["rotate", [0, 0, 180]],
                     ["translate", [0, 0, 35]], ["mirror", [0, 0, 1]]] },
+      { name: "ボックス（3 穴版）", file: "assets/models/pico-field-case/box_3holes.stl", color: "#a9bfdc", assembly: false },
+      { name: "フタ（3 穴版）", file: "assets/models/pico-field-case/lid_3holes.stl", color: "#5b84b1", assembly: false },
     ],
     downloads: [
       { label: "STL 一式＋組立メモ（zip）", url: "assets/models/pico-field-case/pico-field-case.zip" },
@@ -145,7 +150,8 @@ window.MODELS = [
     description:
       "静電容量式の土壌水分センサー（v1.2 / v2.0、基板 98 × 23 mm）の上部を前後から挟んで覆うキャップです。" +
       "下端のつばが地面に当たるので、毎回同じ深さで挿さり、測るたびの値のばらつきを抑えられます。" +
-      "土に切れ目を入れる下穴へらも付けました。圃場用 Pico W センサーケースと組み合わせると、土の水分も自動で記録できます。",
+      "土に切れ目を入れる下穴へらも付けました。圃場用 Pico W センサーケースの「3 穴版」ボックスと組み合わせると、" +
+      "温湿度と同じ Pico W で土の水分も自動で記録できます。",
     up: "z",
     unit: "mm",
     year: "2026",
