@@ -11,6 +11,7 @@
 | ページ | URL |
 | --- | --- |
 | トップページ | <https://agrimuitobom.github.io/sainou-dx/> |
+| 導入手順書 | <https://agrimuitobom.github.io/sainou-dx/guide.html> |
 | 展示用 QR ポスター（A4 印刷） | <https://agrimuitobom.github.io/sainou-dx/qr.html> |
 | 圃場ラベル印刷（QR 圃場杭用シール） | <https://agrimuitobom.github.io/sainou-dx/qr-labels.html> |
 
@@ -214,6 +215,7 @@ node scripts/check-data.mjs   # データの書きかたチェック
 
 ```
 index.html                 トップページ（取り組み・道具・3D モデル・リンク集・歩み）
+guide.html                 導入手順書（FileMaker・GAP Tracker・センサー・QR 圃場杭）
 qr.html                    展示用 QR ポスター（印刷対応）
 qr-labels.html             QR 圃場杭に貼る QR・圃場名シールの実寸印刷
 data/site.js               サイト名・公開 URL・展示情報      ← 編集する
@@ -229,6 +231,7 @@ assets/vendor/three/       3D 表示ライブラリ three.js（同梱・MIT ラ�
 assets/models/             3D モデル（STL・OpenSCAD ソースなど）
 assets/vendor/qrcode*.js   QR 生成ライブラリ（同梱）
 assets/docs/               発表ポスターなどの PDF（サイトから直接開けます）
+assets/docs/guide/         手順書で使う画面の画像（発表ポスターから切り出し）
 assets/files/              配布用ファイル（FileMaker ソリューションなど）
 scripts/check-data.mjs     データの書きかたチェック
 scripts/issue-to-data.mjs  Issue の内容を data/ に追記する処理
