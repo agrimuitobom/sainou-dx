@@ -50,7 +50,7 @@
   .empty-labels { color: var(--ink-soft); font-size: .9rem; padding: 2rem 0; }
 
   @media (max-width: 860px) {
-    .labels-grid { grid-template-columns: 1fr; }
+    .labels-grid { grid-template-columns: minmax(0, 1fr); }
     .panel { position: static; }
   }
 
@@ -88,13 +88,13 @@
     <form class="panel" id="label-form" autocomplete="off">
       <div class="field">
         <label for="lb-url">QR で開く URL</label>
-        <input id="lb-url" type="url" value="https://gaptracker-a5fa0.web.app/" required>
-        <small>記録アプリなど、圃場でスマホから開きたいページの URL です。</small>
+        <input id="lb-url" type="url" value="https://gaptracker-a5fa0.web.app/work-logs/quick" required>
+        <small>最初は GAP Tracker の「クイック記録」の画面になっています。ログインしていない人は、ログインのあとにこの画面へ戻ります。ほかのページを開きたいときは書きかえてください。</small>
       </div>
 
       <div class="field">
         <label class="check"><input id="lb-param" type="checkbox"> URL の後ろに圃場名を付ける</label>
-        <small>アプリが URL から圃場名を受け取れる場合だけ使います（例：…/?field=第1ハウス）。</small>
+        <small>開くアプリが URL から圃場名を受け取れる場合だけ使います（例：…/?field=第1ハウス）。GAP Tracker はいまは受け取らないので、チェックは外したままにしてください。</small>
       </div>
       <div class="field param-row">
         <label for="lb-param-name">パラメーター名</label>
